@@ -184,6 +184,7 @@ namespace MelonDsDs {
 
     enum class CursorMode {
         Never,
+        FingerContact,
         Touching,
         Timeout,
         Always,

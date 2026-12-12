@@ -22,6 +22,22 @@
 #include "../constants.hpp"
 
 namespace MelonDsDs::config::definitions {
+    constexpr retro_core_option_v2_definition PreserveTouchPadAspect {
+        config::screen::PRESERVE_TOUCHPAD_ASPECT,
+        "DS4 / DualSense Touch Pad: Preserve Aspect Ratio",
+        nullptr,
+        "Use a centered area of the touch pad with the shape of the DS touch screen. "
+        "The outer strips hold the cursor at the screen edges.",
+        nullptr,
+        config::screen::CATEGORY,
+        {
+            {MelonDsDs::config::values::DISABLED, "Off"},
+            {MelonDsDs::config::values::ENABLED, "On"},
+            {nullptr, nullptr},
+        },
+        MelonDsDs::config::values::DISABLED
+    };
+
     constexpr retro_core_option_v2_definition ShowCursor {
         config::screen::SHOW_CURSOR,
         "Cursor Mode",
@@ -33,7 +49,8 @@ namespace MelonDsDs::config::definitions {
         config::screen::CATEGORY,
         {
             {MelonDsDs::config::values::DISABLED, "Never"},
-            {MelonDsDs::config::values::TOUCHING, "While Touching"},
+            {MelonDsDs::config::values::FINGER_CONTACT, "While Finger Is Resting on DS4 / DualSense Touch Pad"},
+            {MelonDsDs::config::values::TOUCHING, "While a Touch Input Is Being Sent to the Touch Screen"},
             {MelonDsDs::config::values::TIMEOUT, "Until Timeout"},
             {MelonDsDs::config::values::ALWAYS, "Always"},
             {nullptr, nullptr},
@@ -77,7 +94,7 @@ namespace MelonDsDs::config::definitions {
             "\n"
             "Joystick: Use a joystick to control the cursor. "
             "Recommended if you don't have a mouse or a real touch screen available.\n"
-            "Pointer: Use your mouse or touch screen to control the cursor.\n"
+            "Pointer: Use your mouse, RGBetroArch touch pad, or touch screen to control the cursor.\n"
             "Auto: Use either Joystick or Pointer, depending on which you last touched.\n"
             "\n"
             "If unsure, set to Auto.",
@@ -669,6 +686,7 @@ namespace MelonDsDs::config::definitions {
     };
 
     constexpr std::initializer_list<retro_core_option_v2_definition> ScreenOptionDefinitions {
+        PreserveTouchPadAspect,
         ShowCursor,
         CursorTimeout,
         TouchMode,

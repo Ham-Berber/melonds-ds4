@@ -71,7 +71,7 @@ namespace MelonDsDs {
         [[nodiscard]] bool CursorVisible() const noexcept { return _cursor.CursorVisible(); }
         [[nodiscard]] bool IsTouching() const noexcept { return _cursor.IsTouching(); }
         [[nodiscard]] bool TouchReleased() const noexcept {
-            return _pointer.CursorReleased() || _joypad.TouchReleased();
+            return _cursor.TouchReleased();
         }
         [[nodiscard]] ivec2 TouchPosition() const noexcept { return _cursor.TouchPosition(); };
         [[nodiscard]] ivec2 ConsoleTouchPosition() const noexcept { return _cursor.ConsoleTouchPosition(); }
@@ -120,7 +120,6 @@ namespace MelonDsDs {
         CursorState _cursor;
 
         unsigned _inputDeviceType;
-        enum TouchMode _touchMode;
 
         Slot2State _slot2;
     };

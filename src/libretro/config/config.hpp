@@ -280,6 +280,9 @@ namespace MelonDsDs {
         [[nodiscard]] float CursorSize() const noexcept { return _cursorSize; }
         void SetCursorSize(float cursorSize) noexcept { _cursorSize = cursorSize; }
 
+        [[nodiscard]] bool PreserveTouchPadAspect() const noexcept { return _preserveTouchPadAspect; }
+        void SetPreserveTouchPadAspect(bool enabled) noexcept { _preserveTouchPadAspect = enabled; }
+
         [[nodiscard]] MelonDsDs::CursorMode CursorMode() const noexcept { return _cursorMode; }
         void SetCursorMode(MelonDsDs::CursorMode cursorMode) noexcept { _cursorMode = cursorMode; }
 
@@ -515,6 +518,7 @@ namespace MelonDsDs {
         unsigned _hybridRatio = 2;
         HybridSideScreenDisplay _smallScreenLayout;
         unsigned _cursorSize = 2.0f;
+        bool _preserveTouchPadAspect = false;
         MelonDsDs::CursorMode _cursorMode = CursorMode::Always;
         unsigned _cursorTimeout = 3;
         int _joystickCursorDeadzone = 5;

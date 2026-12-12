@@ -56,15 +56,16 @@ void CursorState::SetConfig(const CoreConfig& config) noexcept {
     _touchMode = config.TouchMode();
 }
 
-void CursorState::Update(const CoreConfig& config, const ScreenLayoutData& layout, const PointerState& pointer, const JoypadState& joypad) noexcept {
+void CursorState::Update(const CoreConfig& config, const ScreenLayoutData& layout, const PointerState& pointer, const JoypadState& joypad, const TouchPadSample& pad) noexcept {
     if (_cursorSettingsDirty) {
         ResetCursorTimeout();
     }
 
-    _joypadCursorTouching = joypad.IsTouching();
+    const bool wasTouching = _pointerCursorTouching || _joypadCursorTouching;
+    _joypadCursorTouching = false;
     _joypadCursorLastUpdate = joypad.LastPointerUpdate();
     _pointerCursorLastUpdate = pointer.LastPointerUpdate();
-    _isTouchReleased = pointer.CursorReleased() || joypad.TouchReleased();
+    _pointerCursorTouching = false;
 
     if (_touchMode == TouchMode::Pointer || _touchMode == TouchMode::Auto) {
         _pointerRawPosition = pointer.RawPosition();
@@ -78,7 +79,7 @@ void CursorState::Update(const CoreConfig& config, const ScreenLayoutData& layou
         }
     }
 
-    if (_touchMode == TouchMode::Joystick || _touchMode == TouchMode::Auto) {
+    if (!pad.contact && (_touchMode == TouchMode::Joystick || _touchMode == TouchMode::Auto)) {
         retro::ScreenOrientation orientation = layout.EffectiveOrientation();
         _joypadCursorTouching = joypad.IsTouching();
         _joystickRawDirection = joypad.RawCursorDirection();
@@ -160,6 +161,28 @@ void CursorState::Update(const CoreConfig& config, const ScreenLayoutData& layou
         }
     }
 
+    // A stationary finger owns the cursor even if the analog stick drifts.
+    // After lift, release the stylus before handing pressure back to the stick.
+    if (pad.contact != _padContact) ResetCursorTimeout();
+    _padContact = pad.contact;
+    _waitForRelease = _touchMode != TouchMode::Joystick && pad.pressure && (_waitForRelease || pad.contact);
+    if (_waitForRelease) _joypadCursorTouching = false;
+    if (pad.contact) {
+        const auto [x, y] = pad.Position(static_cast<unsigned>(layout.EffectiveOrientation()));
+        if (_joystickCursorPosition != vec2(x, y) || wasTouching != pad.pressure)
+            ResetCursorTimeout();
+        _joystickCursorPosition = vec2(x, y);
+        _usePad = true;
+    } else if (_touchMode == TouchMode::Joystick || pointer.CursorActive() ||
+               (_touchMode == TouchMode::Auto && joypad.CursorActive() && !_waitForRelease)) {
+        _usePad = false;
+    }
+    if (_usePad) {
+        _pointerCursorPosition = _hybridTouchPosition = ivec2(_joystickCursorPosition);
+        _pointerCursorTouching = pad.contact && (pad.pressure || pointer.IsTouching());
+    }
+    _isTouchReleased = wasTouching && !IsTouching();
+
     _consoleTouchPosition = ConsoleTouchPosition(layout);
 
     if (_cursorMode == CursorMode::Timeout && _cursorTimeout > 0) {
@@ -210,6 +233,7 @@ uvec2 CursorState::ConsoleTouchPosition(const ScreenLayoutData& layout) const no
 }
 
 ivec2 CursorState::TouchPosition() const noexcept {
+    if (_usePad) return _pointerCursorPosition;
     if (_touchMode == TouchMode::Joystick) {
         // If we're using joystick mode, ignore the pointer entirely
         return _joystickCursorPosition;
@@ -260,6 +284,8 @@ bool CursorState::CursorVisible() const noexcept {
         case CursorMode::Never:
             modeAllowsCursor = false;
             break;
+        case CursorMode::FingerContact:
+            return _padContact;
         case CursorMode::Touching:
             modeAllowsCursor = IsTouching();
             break;
@@ -272,6 +298,7 @@ bool CursorState::CursorVisible() const noexcept {
 }
 
 bool CursorState::IsCursorInputInBounds() const noexcept {
+    if (_usePad) return true;
     switch (_touchMode) {
         case TouchMode::Pointer:
             // Finger is touching the screen or the mouse cursor is atop the window

@@ -105,17 +105,22 @@ void InputState::Update(const CoreConfig& config, const ScreenLayoutData& layout
     retro::input_poll();
 
     // First get the raw input from libretro itself
-    InputPollResult pollResult;
+    InputPollResult pollResult{};
+    const auto mode = config.TouchMode();
+    // Claim the raw pad before polling the pointer to prevent a duplicate tap.
+    constexpr unsigned touchPad = 7; // RETRO_DEVICE_TOUCHPAD in RGBetroArch
+    const bool contact = retro::touch_pad_remaps() && mode != TouchMode::Joystick &&
+        retro::input_state(0, touchPad, 0, RETRO_DEVICE_ID_POINTER_PRESSED);
 
     pollResult.JoypadButtons = retro::joypad_state(0);
-    if (_touchMode == TouchMode::Joystick || _touchMode == TouchMode::Auto) {
+    if (!contact && (mode == TouchMode::Joystick || mode == TouchMode::Auto)) {
         // We don't yet know if the player is using the touch screen with a joypad or a pointer,
         // so if the touch mode is Auto then we need to check both.
 
         pollResult.AnalogCursorDirection = retro::analog_state(0, RETRO_DEVICE_INDEX_ANALOG_RIGHT);
     }
 
-    if (_touchMode == TouchMode::Pointer || _touchMode == TouchMode::Auto) {
+    if (mode == TouchMode::Pointer || mode == TouchMode::Auto) {
         pollResult.PointerPressed = retro::input_state(0, RETRO_DEVICE_POINTER, 0, RETRO_DEVICE_ID_POINTER_PRESSED);
         pollResult.PointerPosition.x = retro::input_state(0, RETRO_DEVICE_POINTER, 0, RETRO_DEVICE_ID_POINTER_X);
         pollResult.PointerPosition.y = retro::input_state(0, RETRO_DEVICE_POINTER, 0, RETRO_DEVICE_ID_POINTER_Y);
@@ -132,7 +137,16 @@ void InputState::Update(const CoreConfig& config, const ScreenLayoutData& layout
     }
     _pointer.Update(pollResult);
 
-    _cursor.Update(config, layout, _pointer, _joypad);
+    TouchPadSample pad{};
+    pad.contact = contact;
+    pad.pressure = (pollResult.JoypadButtons & (1u << RETRO_DEVICE_ID_JOYPAD_R2)) != 0;
+    if (contact) {
+        pad.x = retro::input_state(0, touchPad, 0, RETRO_DEVICE_ID_POINTER_X);
+        pad.y = retro::input_state(0, touchPad, 0, RETRO_DEVICE_ID_POINTER_Y);
+        if (config.PreserveTouchPadAspect())
+            pad.height = retro::input_state(0, touchPad, 0, 0x4453);
+    }
+    _cursor.Update(config, layout, _pointer, _joypad, pad);
 }
 
 void InputState::Apply(ScreenLayoutData& layout) const noexcept {

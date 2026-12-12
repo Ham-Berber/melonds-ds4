@@ -39,6 +39,7 @@ namespace retro {
     };
 
     /// For use by other parts of the core
+    bool touch_pad_remaps() noexcept;
     bool environment(unsigned cmd, void *data) noexcept;
 
     bool set_pixel_format(retro_pixel_format format) noexcept;

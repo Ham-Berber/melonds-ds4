@@ -823,6 +823,7 @@ static void MelonDsDs::config::ParseScreenOptions(CoreConfig& config) noexcept {
         config.SetJoystickCursorSpeedup(200);
     }
 
+    config.SetPreserveTouchPadAspect(ParseBoolean(get_variable(PRESERVE_TOUCHPAD_ASPECT)).value_or(false));
     if (optional<MelonDsDs::CursorMode> value = ParseCursorMode(get_variable(SHOW_CURSOR))) {
         config.SetCursorMode(*value);
     } else {
