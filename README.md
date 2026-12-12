@@ -7,11 +7,10 @@ requires both forks. Other frontends can use the standard pointer and joystick c
 
 ## Windows x64 setup
 
-1. Download the [matched Windows bundle](https://github.com/Ham-Berber/RGBetroArch/releases).
-   Close RetroArch, back up any existing `retroarch-lightbar.exe` and `cores/melondsds_libretro.dll`,
-   and extract the ZIP into your RetroArch folder. No second core DLL is needed.
-2. Launch `retroarch-lightbar.exe`. Set **Settings → Drivers → Controller** to **sdl3** and restart.
-3. Load the included melonDS DS core and your game. Under **Quick Menu → Core Options → Screen**,
+1. Extract the [Windows x64 RetroArch Nightly](https://buildbot.libretro.com/nightly/windows/x86_64/RetroArch.7z).
+2. Extract [RGBetroArch](https://github.com/Ham-Berber/RGBetroArch/releases/latest) and the separate [melonds-ds4 ZIP](https://github.com/Ham-Berber/melonds-ds4/releases) into the folder containing `retroarch.exe`. Back up any existing `cores/melondsds_libretro.dll` first.
+3. Launch `retroarch-lightbar.exe` first. On an existing setup, check **Settings → Drivers → Controller** and switch to **sdl3** if necessary, then restart.
+4. Load **Nintendo - DS (melonDS DS)** and a game. Confirm version **1.4.0-touch.1**. Under **Quick Menu → Core Options → Screen**,
    select **Pointer** for touch pad play or **Auto** to also use the right stick.
 
 Slide a finger to aim, click to tap, or hold **L2** while sliding to draw.
