@@ -112,6 +112,7 @@ namespace MelonDsDs::config {
         static constexpr const char *const SCREEN_LAYOUT6 = "melonds_screen_layout6";
         static constexpr const char *const SCREEN_LAYOUT7 = "melonds_screen_layout7";
         static constexpr const char *const SCREEN_LAYOUT8 = "melonds_screen_layout8";
+        static constexpr const char *const PRESERVE_TOUCHPAD_ASPECT = "melonds_ds4_preserve_touchpad_aspect";
         static constexpr const char *const SHOW_CURSOR = "melonds_show_cursor";
         static constexpr const char *const TOUCH_MODE = "melonds_touch_mode";
         static constexpr const char *const JOYSTICK_CURSOR_DEADZONE = "melonds_joystick_cursor_deadzone";
@@ -274,6 +275,7 @@ namespace MelonDsDs::config {
         static constexpr const char *const TOP_BOTTOM = "top-bottom";
         static constexpr const char *const TOP = "top";
         static constexpr const char *const TOUCH = "touch";
+        static constexpr const char *const FINGER_CONTACT = "ds4_surface_contact";
         static constexpr const char *const TOUCHING = "touching";
         static constexpr const char *const UPSIDE_DOWN = "rotate-180";
         static constexpr const char *const WEAK = "weak";

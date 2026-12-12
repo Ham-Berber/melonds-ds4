@@ -101,6 +101,7 @@ namespace MelonDsDs {
 
     constexpr std::optional<MelonDsDs::CursorMode> ParseCursorMode(std::string_view value) noexcept {
         if (value == config::values::DISABLED) return MelonDsDs::CursorMode::Never;
+        if (value == config::values::FINGER_CONTACT) return MelonDsDs::CursorMode::FingerContact;
         if (value == config::values::TOUCHING) return MelonDsDs::CursorMode::Touching;
         if (value == config::values::TIMEOUT) return MelonDsDs::CursorMode::Timeout;
         if (value == config::values::ALWAYS) return MelonDsDs::CursorMode::Always;

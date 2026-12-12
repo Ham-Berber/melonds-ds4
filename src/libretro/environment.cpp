@@ -88,6 +88,12 @@ namespace retro {
     static void NormalizePath(std::span<char> buffer, size_t& pathLength) noexcept;
 }
 
+static bool hasTouchPadRemaps = false;
+
+bool retro::touch_pad_remaps() noexcept {
+    return hasTouchPadRemaps;
+}
+
 bool retro::environment(unsigned cmd, void* data) noexcept {
     if (_environment) {
         return _environment(cmd, data);
@@ -803,6 +809,8 @@ PUBLIC_SYMBOL void retro_set_environment(retro_environment_t cb) {
     retro_assert(cb != nullptr);
     using namespace retro;
     retro::_environment = cb;
+    unsigned version = 1;
+    hasTouchPadRemaps = retro::environment(RETRO_ENVIRONMENT_PRIVATE | 0x4453, &version);
 
     // TODO: Handle potential errors with each environment call below
     retro_core_options_update_display_callback update_display_cb {MelonDsDs::UpdateOptionVisibility};

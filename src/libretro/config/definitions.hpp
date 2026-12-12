@@ -58,6 +58,7 @@ namespace MelonDsDs::config::definitions {
 #   endif
 #endif
 
+        PreserveTouchPadAspect,
         ShowCursor,
         CursorTimeout,
         TouchMode,

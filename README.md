@@ -1,3 +1,36 @@
+# melonDS DS for RGBetroArch
+
+This unofficial fork of [JesseTG/melonds-ds](https://github.com/JesseTG/melonds-ds)
+adds native DualShock 4 and DualSense touch pad controls for
+[RGBetroArch](https://github.com/Ham-Berber/RGBetroArch). The full touch pad feature
+requires both forks. Other frontends can use the standard pointer and joystick controls.
+
+## Windows x64 setup
+
+1. Download the [matched Windows bundle](https://github.com/Ham-Berber/RGBetroArch/releases).
+   Close RetroArch, back up any existing `retroarch-lightbar.exe` and `cores/melondsds_libretro.dll`,
+   and extract the ZIP into your RetroArch folder. No second core DLL is needed.
+2. Launch `retroarch-lightbar.exe`. Set **Settings → Drivers → Controller** to **sdl3** and restart.
+3. Load the included melonDS DS core and your game. Under **Quick Menu → Core Options → Screen**,
+   select **Pointer** for touch pad play or **Auto** to also use the right stick.
+
+Slide a finger to aim, click to tap, or hold **L2** while sliding to draw.
+**R2** controls pointer speed and alternate controls. For touch on contact, open
+**Quick Menu → Controls → Port 1 Controls** and bind **Touch Pad Finger Contact**
+to **Touch Joystick**. By default only the click and L2 send that action.
+
+**Preserve Aspect Ratio** uses a centered region of the touch pad. The default uses the full surface.
+**Cursor Mode** can show the cursor while your finger rests on the pad, only while sending
+a touch, until timeout, always, or never.
+
+Keep a copy of this DLL in case a core update replaces it. Report fork-specific issues to
+[RGBetroArch](https://github.com/Ham-Berber/RGBetroArch/issues), including your controller,
+connection type, touch mode, and screen layout.
+
+## Upstream documentation
+
+The links and badges below refer to the original project.
+
 # melonDS DS
 
 An enhanced remake of the [melonDS][melonds] [core][melonds-libretro] for [libretro][libretro]
