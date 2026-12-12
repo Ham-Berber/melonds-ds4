@@ -1,7 +1,7 @@
 # melonDS DS for RGBetroArch
 
 This unofficial fork of [JesseTG/melonds-ds](https://github.com/JesseTG/melonds-ds)
-adds native DualShock 4 and DualSense touch pad controls for
+adds native DualShock 4 and DualSense touch pad controls for a fork of RetroArch called 
 [RGBetroArch](https://github.com/Ham-Berber/RGBetroArch). The full touch pad feature
 requires both forks. Other frontends can use the standard pointer and joystick controls.
 
