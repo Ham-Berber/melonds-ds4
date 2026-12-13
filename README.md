@@ -4,6 +4,10 @@
 > [!TIP]
 > If "Touch Mode" is set to "Auto", the movement of the square cursor on the emulated bottom screen / touch screen will be very laggy / choppy. I don't know why it is choppy but it is also like that for me in regular melonDS DS. Go to **"Main Menu --> Quick Menu --> Core Options --> Screen"** and set "Touch Mode" to "Pointer". Unbinding the Right Analog Stick (Right Thumbstick) in **"Main Menu --> Quick Menu --> Controls --> Port 1 Controls"** also works.
 
+!["Quick Menu --> Core Options --> Screen" Screenshot](docs/RetroArch_melonDS_DS_1.4.0-touch.1_2026-12-12_21_13_42.png)
+
+!["Quick Menu --> Controls --> Port 1 Controls" Screenshot](docs/RetroArch_melonDS_DS_1.4.0-touch.1_2026-12-12_21_13_51.png)
+
 # New, added features of this fork
 
 - **By default, clicking the touch pad button will now send a tap.** Originally, merely touching the touch pad in melonDS DS would send a tap to the emulated bottom screen / touch screen. Keeping your finger on the touch pad was like holding down the left mouse button. You are now free to position the cursor by moving your finger along the touch pad, and then click the touch pad button when you actually want to send a tap. If you want the old functionality back (which you might find preferable for games that require you to "tap" or "tap and flick" without really caring about *where* you tap and flick), go to **"Main Menu --> Quick Menu --> Controls --> Port 1 Controls"**, and map "Touch Pad Finger Contact" to "Touch Joystick", and unbind "Touch Pad Button Click".
