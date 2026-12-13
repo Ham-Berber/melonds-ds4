@@ -25,5 +25,5 @@
 3. Extract [RGBetroArch](https://github.com/Ham-Berber/RGBetroArch/releases/latest) into the folder containing `retroarch.exe`.
 4. Extract [melonds-ds4 ZIP](https://github.com/Ham-Berber/melonds-ds4/releases) into the folder containing `retroarch.exe`.
 5. Launch `retroarch-lightbar.exe` first.
-6. On an existing setup, check **"Settings --> Drivers --> Controller"** (NOT **"Settings --> Drivers --> Input"**!) and switch to **sdl3** if necessary, then restart (**"Main Menu --> Restart"**. "Quit" also works).
+6. On an existing setup, check **"Settings --> Drivers --> Controller"** (NOT **"Settings --> Drivers --> Input"**!!) and switch to **sdl3** if necessary, then restart (**"Main Menu --> Restart"**. "Quit" also works).
 7. Launch a DS game like you normally would. It should say something like 1.22.2 - melonDS DS (1.4.0-touch.1) in the bottom-left corner.
