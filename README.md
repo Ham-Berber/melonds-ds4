@@ -2,7 +2,7 @@
 > This is an unofficial fork of melonDS DS that relies on functionality added in a fork of RetroArch called "RGB"etroArch to work properly. You can find RGBetroArch here: https://github.com/Ham-Berber/RGBetroArch
 
 > [!TIP]
-> If "Touch Mode" is set to "Auto", the movement of the square cursor on the emulated bottom screen / touch screen might be very laggy / choppy. I don't know why the "Auto" setting does that, but it is also like that for me in regular melonDS DS. Go to **"Main Menu --> Quick Menu --> Core Options --> Screen"** and set "Touch Mode" to "Pointer". Unbinding the Right Analog Stick (Right Thumbstick) in **"Main Menu --> Quick Menu --> Controls --> Port 1 Controls"** also works.
+> If "Touch Mode" is set to "Auto", the movement of the square cursor on the emulated bottom screen / touch screen might be very laggy / choppy for you. I don't know why the "Auto" setting does that, but it is also like that for me in regular melonDS DS. Go to **"Main Menu --> Quick Menu --> Core Options --> Screen"** and set "Touch Mode" to "Pointer". Unbinding the Right Analog Stick (Right Thumbstick) in **"Main Menu --> Quick Menu --> Controls --> Port 1 Controls"** also works.
 
 > [!WARNING]
 > Updating the melonDS DS core through RetroArch's Online Updater
@@ -21,7 +21,8 @@ that adds many improvements and features to make playing DS games in RetroArch u
 # New, added features of this fork (short version)
 
 - Clicking the touch pad button sends a tap / click (by default).
-- Merely touching the touch pad doesn't send a tap / click (by default).
+- Merely touching the touch pad does ***NOT*** send a tap / click (by default).
+- You can also tap / click with L2 while "Touch Mode" is set to "Pointer". Useful for tapping and dragging or flicking. (previously there were issues).
 - Two new buttons you can bind things to: "Touch Pad Finger Contact", and "Touch Pad Button Click".
 - The touch pad is now mapped ONLY to the DS touch screen, rather than to both screens.
 - You can fix the "aspect ratio" of the touch pad (OFF by default).
